@@ -10,7 +10,7 @@ resource "local_file" "ansible_inventory" {
   content = templatefile("./templates/hosts.tpl",
     {
         keyfile = var.pemfile,
-        demoservers = aws_instance.ansible_nodes.*.public_ip
+        demoservers = aws_instance.ansible_nodes.*.public_ip  # inplicit dependency(value after node creation),value from one resource depends on another
     }
  
  )
@@ -28,7 +28,7 @@ resource "aws_instance" "ansible_controller" {
       sudo apt update
       sudo apt install ansible -y
       EOF
-  depends_on = [ aws_instance.ansible_nodes  ]
+  depends_on = [ aws_instance.ansible_nodes  ] # explicit dependency( creating ansible controller after the node creation)
 
   tags = {
     Name = "ANSIBLE-CONTROLLER"
@@ -71,4 +71,5 @@ resource "aws_instance" "ansible_nodes" {
     tags = {
     Name = "ANSIBLE TARGET NODES"
   }
+
 }
