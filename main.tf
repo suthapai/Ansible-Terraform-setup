@@ -54,7 +54,7 @@ resource "aws_instance" "ansible_controller" {
     host = self.public_ip
   }
 }
-
+# vm creation
 resource "aws_instance" "ansible_nodes" {
   count = var.servercount
   ami           = var.amiid
